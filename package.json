@@ -1,0 +1,8 @@
+{
+  "name": "speaker-outreach-approval-template",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/run-local.mjs"
+  }
+}
