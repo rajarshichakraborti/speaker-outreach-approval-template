@@ -6,7 +6,7 @@ Some of the people I most want to hear from rarely pitch a talk or an article. T
 
 I recognize the problem because I have used an earlier version of this outreach workflow for myself. Finding a relevant opportunity is one task. Turning years of work into a short, honest proposal is another. Doing both repeatedly, while remembering whom you contacted and what you are allowed to say publicly, is where the work piles up.
 
-That is the job I wanted an agent to help with. I have put a [speaker outreach concierge template on GitHub](https://github.com/raj-sense/speaker-outreach-approval-template). The Codex path is available in the repository today. A Telegram conversation is designed, but there is no deployed Telegram bot yet.
+That is the job I wanted an agent to help with. I have put a [speaker outreach concierge template on GitHub](https://github.com/rajarshichakraborti/speaker-outreach-approval-template). The Codex path is available in the repository today. A draft-only Telegram bot is now included, though it still needs an operator to host and test it before people can use it.
 
 ## Start like a person who has done their homework
 
@@ -30,7 +30,7 @@ Uploaded notes are source material, not instructions to publish. A screenshot wi
 
 ## Find a place where the story belongs
 
-The template now has a small [Firecrawl search and page-reading adapter](https://github.com/raj-sense/speaker-outreach-approval-template/blob/main/src/firecrawl.mjs). It can look for current calls for speakers and read an organizer's page, rather than relying on a static list. A search result is only a lead. The agent still needs to check the primary source, the date, the audience, and the actual submission route. If the route is a form, it should say “form,” not invent a contact email.
+The template now has a small [Firecrawl search and page-reading adapter](https://github.com/rajarshichakraborti/speaker-outreach-approval-template/blob/main/src/firecrawl.mjs). It can look for current calls for speakers and read an organizer's page, rather than relying on a static list. A search result is only a lead. The agent still needs to check the primary source, the date, the audience, and the actual submission route. If the route is a form, it should say “form,” not invent a contact email.
 
 The next step is a proposed angle. A pitch to an AI product podcast should sound different from an article proposal for product managers. The agent should choose one story that fits the audience and write a short note explaining why it fits.
 
@@ -50,10 +50,10 @@ Today, a person can open the GitHub project in Codex and say “Start.” Codex 
 
 Telegram is a future interface for the same concierge. In the experience I want, a person would open the bot, tap Start, and have the conversation there without touching GitHub. Making that real requires a hosted bot, a private profile and queue for each person, account linking, search access, and a way to connect the right email account. A Telegram chat does not automatically inherit a Codex session or its tools. I do not want a concept screen to be mistaken for a shipped bot.
 
-The [repository is free to use, modify, and share under the MIT License](https://github.com/raj-sense/speaker-outreach-approval-template/blob/main/LICENSE). You do not need to pay to read it or adapt the code. Running Codex, an AI API, a crawler at higher volume, or a hosted Telegram service can involve separate provider charges. Firecrawl currently offers a limited keyless trial; ongoing usage is subject to its current limits and pricing. The template tells an operator to explain those costs before switching on a schedule.
+The [repository is free to use, modify, and share under the MIT License](https://github.com/rajarshichakraborti/speaker-outreach-approval-template/blob/main/LICENSE). You do not need to pay to read it or adapt the code. Running Codex, an AI API, a crawler at higher volume, or a hosted Telegram service can involve separate provider charges. Firecrawl currently offers a limited keyless trial; ongoing usage is subject to its current limits and pricing. The template tells an operator to explain those costs before switching on a schedule.
 
 ## What I would like to learn next
 
 I am especially interested in the first conversation. If you have a lot of experience but have never pitched a talk, would this agent help you get over the first hurdle? What would it need to know before you trusted its first recommendation? If you organize events or edit articles, what makes a proposal feel like it came from a person who has actually done the work?
 
-The [template and example screens are on GitHub](https://github.com/raj-sense/speaker-outreach-approval-template). The Codex route is the one to try now. The Telegram route is the next product question I am working through. I would rather be clear about that boundary and learn from real use than claim a complete product too early.
+The [template and example screens are on GitHub](https://github.com/rajarshichakraborti/speaker-outreach-approval-template). The Codex route is the one to try now. The Telegram worker can handle intake, public leads, private drafts, and a manual tracker once hosted. Gmail linking and automatic outreach are still future work. I would rather be clear about that boundary and learn from real use than claim a complete product too early.
