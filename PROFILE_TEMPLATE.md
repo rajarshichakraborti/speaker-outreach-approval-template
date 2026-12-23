@@ -11,6 +11,9 @@ Copy this file to `PROFILE.md`, fill it in privately, and keep it out of a publi
 - Time zone:
 - Preferred in-person cities and remote availability:
 - Sending Gmail account (private):
+- Private connected folder for background documents (optional):
+- Two examples of my own writing or speaking (links or private files):
+- Words, claims, or tones that do not sound like me:
 
 ## Topics and audience
 
@@ -19,6 +22,7 @@ Copy this file to `PROFILE.md`, fill it in privately, and keep it out of a publi
 - What I built, led, or decided for each story:
 - What shipped, what was piloted, and what remains a proposal:
 - Any product names or customer details that must stay private:
+- A short example of a failure, trade-off, or product decision I can explain:
 
 ## Approved evidence
 
@@ -30,6 +34,20 @@ For each proof point, record the **exact wording**, product, time period, denomi
 
 Do not treat a number placed in this file as automatically cleared for public use.
 
+### Story card 1
+
+- User or business problem:
+- My role and the decision I made:
+- Product or workflow (keep separate from other stories):
+- Shipped / pilot / design / proposal:
+- How we evaluated whether it helped:
+- Result and exact scope (or “no measured result”):
+- Evidence source and date:
+- Wording allowed in a public pitch:
+- Details that remain private or need confirmation:
+
+Copy the card for two more stories. Keep a story with uncertain status available for private discussion, but do not present it as a shipped result.
+
 ## Outreach rules
 
 - Preferred formats (article, talk, panel, podcast, workshop):
@@ -38,8 +56,12 @@ Do not treat a number placed in this file as automatically cleared for public us
 - Maximum new pitches per day:
 - Follow-up policy:
 - Approval method for the exact recipient, subject, and body:
+- Research cadence and maximum new pitches:
+- Should the agent only draft, queue for approval, or send after a separately authorized rule?:
+- Two-week report destination and the outcomes I care about:
 - Writing tone and examples:
 - AI-use disclosure requirements:
+- Other sender automations that must be paused before this one sends:
 
 ## Before turning on a hosted task
 

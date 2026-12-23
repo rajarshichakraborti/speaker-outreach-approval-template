@@ -1,3 +1,9 @@
 /PROFILE.md
 /private/
+/uploads/
+/.env
+/.env.*
+/.clasp.json
+*credentials*.json
+*token*.json
 *.zip
