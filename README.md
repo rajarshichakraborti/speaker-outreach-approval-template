@@ -38,6 +38,12 @@ These are **illustrative mockups**, not captured product screens. The Codex exam
 
 ![Telegram concierge concept, not yet built](docs/images/telegram-concept.png)
 
+These two email images are recreated from actual outreach messages with addresses removed. The first shows an approval preview sent to the owner; the second shows a pitch that was sent. They are labelled reconstructions, not raw Gmail screenshots or proof of an automated Telegram flow.
+
+![Recreated approval preview from a real outreach email](docs/images/approval-preview-recreated.png)
+
+![Recreated sent pitch from a real outreach email](docs/images/sent-pitch-recreated.png)
+
 ## What runs where
 
 | Part | Purpose | Where it runs |
