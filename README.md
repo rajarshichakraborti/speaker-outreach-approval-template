@@ -2,6 +2,8 @@
 
 A reusable starting point for an outreach concierge that learns a speaker's work, finds credible opportunities, drafts specific pitches, and sends only through the configured review path. The repository contains no real biography, contacts, customer data, message history, or credentials.
 
+**Free to use, modify, and share under the [MIT License](LICENSE).** Keep the license notice with substantial copies. You do not need a paid account to read or reuse this repository. Running it through Codex, a hosted AI model, Firecrawl, email, or a future Telegram service may require the provider's account, credits, or plan; review those terms before enabling a scheduled run.
+
 **For a Codex user:** open this repository in Codex and say **“Start.”** [AGENTS.md](AGENTS.md) tells Codex to inspect available context, say what it already knows, ask only for missing information, explain required connections and possible costs, save a private profile, and prepare one no-send example. The user does not need to copy instructions or fill files. [ONBOARDING.md](ONBOARDING.md) is the agent's internal playbook. [TELEGRAM.md](TELEGRAM.md) is the planned channel experience; a Telegram bot has not been built or deployed.
 
 The rest of this README is for the person **operating or building** the agent. A future Telegram speaker should only open the bot and tap Start; the operator handles the bot and hosting setup.
