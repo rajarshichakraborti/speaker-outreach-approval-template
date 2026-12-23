@@ -4,7 +4,8 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "test": "node tests/run-local.mjs && node --test tests/firecrawl.test.mjs",
-    "research": "node bin/research.mjs"
+    "test": "node tests/run-local.mjs && node --test tests/firecrawl.test.mjs tests/telegram.test.mjs",
+    "research": "node bin/research.mjs",
+    "telegram": "node bot/run.mjs"
   }
 }

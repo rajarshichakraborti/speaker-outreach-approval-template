@@ -1,6 +1,6 @@
 # Concierge onboarding: internal playbook for the agent
 
-This file is for the agent and its operator, **not a form for the speaker**. After the person opens the Codex project and says “Start,” the agent leads the conversation. A future deployed Telegram bot should lead the same conversation when the person taps Start. The public GitHub repository contains only the implementation; each speaker's profile, account access, history, and drafts stay in their private workspace.
+This file is for the agent and its operator, **not a form for the speaker**. After the person opens the Codex project and says “Start,” the agent leads the conversation. The included Telegram pilot also leads a shorter intake when a speaker taps Start, once an operator hosts it. The public GitHub repository contains only the implementation; each speaker's profile, account access, history, and drafts stay in private storage.
 
 ## 1. Begin with what is already known
 
@@ -53,7 +53,7 @@ Make a short, personalized readiness card after checking which tools are already
 | First no-send example in Codex | Access to Codex, a public profile or private source document, and web research | Codex access depends on the person's existing plan or account. No outreach or hosting purchase is required for this trial. |
 | Check prior contact | The speaker authorizes Gmail or supplies a private tracker | The agent cannot claim duplicate protection until this is connected. No paid enrichment tool is required. |
 | Approval-based cloud sending | The speaker's Gmail, Google Sheet, and bound Apps Script project; exact-message approval in the Sheet | Google account quotas and any Workspace plan apply. Explain them using current provider terms before activation; do not invent a price. |
-| Telegram channel | A deployed bot service and private account linking, operated by the product owner | End users should open the bot and tap Start; they should not create their own BotFather token. Hosting and any AI API calls may incur usage charges for the operator. The current template does not include that bot service. |
+| Telegram channel | The included bot worker, BotFather token, private persistent storage, and an always-on host, operated by the product owner | End users open the bot and tap Start; they do not create their own BotFather token. Hosting and any AI API calls may incur usage charges for the operator. Gmail linking is not included. |
 | Optional lead or email verification services | Only if the speaker chooses them for a specific gap | Show the provider and current plan before requesting a purchase; default to public sources and no extra subscription. |
 
 The agent may prepare instructions and check readiness, but it cannot silently buy a plan, grant itself Gmail access, or install a Telegram bot for another person. The account owner completes provider sign-in and any payment on the provider's own screen. After each connection, verify that it works and update the private setup status.
@@ -100,4 +100,4 @@ Update PROFILE.md and the agent's private instructions from the speaker's answer
 
 ## Telegram
 
-[TELEGRAM.md](TELEGRAM.md) gives the bot setup and a proposed first experience. Telegram is **not connected in this template**. The Google Sheet remains the approval surface until a separately built adapter can authenticate the owner and bind an approval to the exact message.
+[TELEGRAM.md](TELEGRAM.md) gives the setup for the draft-only Telegram worker and its manual tracker. Telegram does **not** connect to Gmail or the Google Sheet in this template. The Google Sheet remains the approval surface until a separately built adapter can authenticate the owner and bind an approval to the exact message.

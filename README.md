@@ -2,11 +2,11 @@
 
 A reusable starting point for an outreach concierge that learns a speaker's work, finds credible opportunities, drafts specific pitches, and sends only through the configured review path. The repository contains no real biography, contacts, customer data, message history, or credentials.
 
-**Free to use, modify, and share under the [MIT License](LICENSE).** Keep the license notice with substantial copies. You do not need a paid account to read or reuse this repository. Running it through Codex, a hosted AI model, Firecrawl, email, or a future Telegram service may require the provider's account, credits, or plan; review those terms before enabling a scheduled run.
+**Free to use, modify, and share under the [MIT License](LICENSE).** Keep the license notice with substantial copies. You do not need a paid account to read or reuse this repository. Running it through Codex, a hosted AI model, Firecrawl, email, or Telegram hosting may require the provider's account, credits, or plan; review those terms before enabling a scheduled run.
 
-**For a Codex user:** open this repository in Codex and say **“Start.”** [AGENTS.md](AGENTS.md) tells Codex to inspect available context, say what it already knows, ask only for missing information, explain required connections and possible costs, save a private profile, and prepare one no-send example. The user does not need to copy instructions or fill files. [ONBOARDING.md](ONBOARDING.md) is the agent's internal playbook. [TELEGRAM.md](TELEGRAM.md) is the planned channel experience; a Telegram bot has not been built or deployed.
+**For a Codex user:** open this repository in Codex and say **“Start.”** [AGENTS.md](AGENTS.md) tells Codex to inspect available context, say what it already knows, ask only for missing information, explain required connections and possible costs, save a private profile, and prepare one no-send example. The user does not need to copy instructions or fill files. [ONBOARDING.md](ONBOARDING.md) is the agent's internal playbook. A runnable draft-only Telegram bot is now included; see [TELEGRAM.md](TELEGRAM.md). It has not been deployed or connected to Gmail.
 
-The rest of this README is for the person **operating or building** the agent. A future Telegram speaker should only open the bot and tap Start; the operator handles the bot and hosting setup.
+The rest of this README is for the person **operating or building** the agent. A Telegram speaker should only open the bot and tap Start after the operator hosts it; the operator handles the bot and hosting setup.
 
 For a release-readiness check and other ways to offer the agent, see [QA status and runtime options](docs/QA_STATUS.md).
 
@@ -17,7 +17,7 @@ For a release-readiness check and other ways to offer the agent, see [QA status 
 | Path | What the speaker does | What exists today |
 | --- | --- | --- |
 | **Codex** | Opens this repository in Codex and says “Start” | Conversational instructions for onboarding and research; a private profile can be kept in the local project |
-| **Telegram** | Eventually opens the hosted bot and taps Start | Experience design only. There is no deployed bot, shared profile service, or Telegram-to-Codex connection |
+| **Telegram** | Opens the bot link after an operator hosts it, then taps Start | A draft-only bot and manual tracker are included. No public deployment, Gmail connection, or Telegram-to-Codex sync yet |
 | **GitHub** | Gets or reviews the source if using Codex | Stores files; it is not a chat interface or a running outreach agent |
 
 The current approval sender is a separate Google Apps Script in the speaker's Google account. A future Telegram service could use the **same private profile and queue** as the Codex path after account linking, so a person could switch interfaces without repeating onboarding. That shared service has not been implemented; do not imply that the two paths already sync.
@@ -27,16 +27,16 @@ flowchart LR
     GH[GitHub source] --> CX[Codex chat: available]
     CX --> PQ[Private profile and approval queue]
     PQ --> AS[Google Apps Script: approved sending]
-    TG[Telegram chat: future] -. needs hosted bot and account linking .-> PQ
+    TG[Telegram chat: runnable draft-only bot] --> TL[Private manual tracker]
 ```
 
 ### Example screens
 
-These are **illustrative mockups**, not captured product screens. The Codex example shows the intended first conversation; the Telegram example shows the proposed future interface.
+These are **illustrative mockups**, not captured product screens. The Codex example shows the intended first conversation; the Telegram example is a design concept and does not show the current running bot.
 
 ![Illustrative Codex onboarding conversation](docs/images/codex-onboarding-example.png)
 
-![Telegram concierge concept, not yet built](docs/images/telegram-concept.png)
+![Telegram concierge concept; interface mockup, not a live screenshot](docs/images/telegram-concept.png)
 
 These two email images are recreated from actual outreach messages with addresses removed. The first shows an approval preview sent to the owner; the second shows a pitch that was sent. They are labelled reconstructions, not raw Gmail screenshots or proof of an automated Telegram flow.
 
@@ -52,11 +52,11 @@ These two email images are recreated from actual outreach messages with addresse
 | Google Sheet | Holds proposed pitches, approval state, and the send log | The speaker's Google account |
 | Google Apps Script | Emails an exact preview, checks approval and duplicates, sends at most one approved email per day, and checks replies | Google's cloud, even when a laptop is off |
 | GitHub | Stores this reusable source | GitHub is source control, not the running agent |
-| Telegram | Planned conversational interface, starting with a concierge intake | Requires a separate bot service; this repository does not yet include one |
+| Telegram | Conversational intake, public lead search, private drafts, manual tracker | Runnable polling worker included; requires BotFather token, always-on host, and persistent storage |
 
 ## Public web research with Firecrawl
 
-The package now includes a small, reusable Firecrawl adapter in `src/firecrawl.mjs`. It can search public pages and read a known organizer page as Markdown. Codex can use an already connected Firecrawl tool or run the CLI below. A future Telegram backend can import the same adapter, but **Telegram is not wired to it yet**.
+The package includes a small, reusable Firecrawl adapter in `src/firecrawl.mjs`. It can search public pages and read a known organizer page as Markdown. Codex can use an already connected Firecrawl tool or run the CLI below. The Telegram worker calls it when the operator configures `FIRECRAWL_API_KEY`.
 
 ```bash
 npm run research -- search "AI product management call for speakers" --limit 5

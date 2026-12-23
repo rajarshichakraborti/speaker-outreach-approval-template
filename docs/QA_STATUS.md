@@ -6,11 +6,11 @@ Checked 2026-12-23. This is a quick release-readiness check of the public templa
 
 | Area | Result | Evidence and limit |
 | --- | --- | --- |
-| Repository tests | **Pass: 8 sender self-tests and 3 Firecrawl adapter tests** | `npm test` checks sender helpers and approval invalidation plus crawler request and response handling. It does not contact Gmail or Telegram. |
+| Repository tests | **Pass: 8 sender self-tests, 3 Firecrawl adapter tests, and 2 Telegram logic tests** | `npm test` checks sender helpers, crawler handling, Telegram onboarding, draft, tracker, and deletion. It does not contact Gmail or live Telegram. |
 | Public search adapter | **Pass: one keyless search and one page read smoke test** | On 2026-12-23, the Firecrawl adapter returned a public event page with a title, URL and Markdown. This proves the research adapter can call the provider; it does not verify an opportunity or connect a Telegram bot. |
 | Codex entry point | **Configured, not rehearsed with a new user** | Root `AGENTS.md` tells Codex to start a contextual intake when the user says “Start.” A fresh user session still needs a manual walkthrough to verify the conversation and profile creation. |
 | Google approval sender | **Code and local self-tests present; live account not tested here** | `Code.gs` has a Sheet approval flow, dry run, logs, and a trigger. Each user must install and authorize it in their own Google account and complete a no-send then one-send pilot. |
-| Telegram bot | **No executable product to test** | The repository has a concept screen, a reusable Firecrawl research adapter and `TELEGRAM.md`, but no bot token, webhook or polling worker, hosted service, account linking, per-user store, or Telegram command handlers. The concept image is illustrative. |
+| Telegram bot | **Runnable draft-only worker; not live tested or deployed** | `bot/` has polling, per-chat private storage, onboarding, search, private draft, manual tracker, pause, and deletion. It still needs a BotFather token, persistent host, and operator test. Gmail connection and external sending are not built. The concept image is illustrative. |
 
 Telegram is technically feasible: Telegram supports a Start interaction, text/files/voice input, buttons, and web login. Those channel features do **not** provide the research runner, Gmail permission, stored profile, schedule, or email sender by themselves. See [Telegram Bot Features](https://core.telegram.org/bots/features) and the [Bot API](https://core.telegram.org/bots/api).
 
@@ -35,8 +35,8 @@ The current Apps Script trigger runs under the account that created it, so one o
 | **Codex project (current)** | A technical speaker runs the concierge in Codex and can inspect the source | Rehearse onboarding; connect the user's data; install the existing approval sender if needed |
 | **Codex skill or plugin** | Reusable installation for other Codex users without asking them to clone a repository | Package the playbook and any connectors; still requires account authorization and a service for scheduled work |
 | **Hosted mobile web app (recommended public entry point)** | One link for any speaker, on phone or desktop; can later also open inside Telegram | Build the shared profile, research runner, login, queue, billing disclosure, scheduler, and per-user email connection |
-| **Telegram bot (future channel)** | Chat-first access to that same hosted service | Bot service, Telegram linking, commands, and the release gates above |
+| **Telegram bot (draft-only pilot)** | Chat-first intake, leads, drafts, and manual tracker | Included worker needs hosting; sharing a profile with Codex and connecting each user's Gmail remain future work |
 
 The web app and Telegram bot can share one backend. That avoids two separate profiles or two independent senders. GitHub is the source repository, not the agent runtime. A Codex skill packages agent instructions; it does not itself provide hosting or credentials. See [OpenAI plugin architecture](https://developers.openai.com/plugins/concepts/plugins).
 
-**Recommended next pilot:** run one new speaker through Codex, in draft-only mode. Then build the hosted profile and queue once, add a web entry point, and attach Telegram as a channel after the send and account-linking checks pass.
+**Recommended next pilot:** run a private Telegram test with the draft-only worker, then test a new speaker through Codex. Build shared profile and account linking before promising cross-channel continuity or Gmail-based tracking.
