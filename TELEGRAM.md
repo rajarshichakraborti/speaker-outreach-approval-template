@@ -1,6 +1,6 @@
 # Telegram concierge: runnable draft-only pilot
 
-The repository now includes a **working polling bot** in `bot/`. One operator creates and hosts it; speakers only open its Telegram link and tap Start. The bot asks for a name, work, target audience, one public example, geography, and permission to use that example in a **private draft**. It can search public pages with Firecrawl, draft a pitch with an optional model, and keep a private per-chat tracker. It **does not connect to Gmail, send email, submit forms, or run on a schedule**. There is no public bot link until an operator creates and starts one.
+The repository now includes a **working polling bot** in `bot/`. One operator creates and hosts it; speakers only open its Telegram link and tap Start. The bot asks for a name, work, target audience, one public example, geography, and permission to use that example in a **draft shown only to the speaker**. If model drafting is enabled, the supplied profile details and public page content are sent to the model provider. It can search public pages with Firecrawl, draft a pitch with an optional model, and keep a private per-chat tracker. It **does not connect to Gmail, send email, submit forms, or run on a schedule**. There is no public bot link until an operator creates and starts one.
 
 ## For a speaker
 

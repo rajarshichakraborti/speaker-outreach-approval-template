@@ -4,7 +4,7 @@ const QUESTIONS = [
   ['audience', 'Who would you like to speak or write for, and on what topic?'],
   ['proof', 'Tell me one thing you personally built or learned that you could discuss in public. A concrete example helps.'],
   ['region', 'Where can you attend in person? Are remote events okay?'],
-  ['permission', 'May I use that example in a draft shown only to you? Reply yes or no. I will never send it to an organizer from this bot.'],
+  ['permission', 'May I use that example in a draft shown only to you? If model drafting is enabled, your answers and the public call page go to the model provider. Reply yes or no. This bot never sends it to an organizer.'],
 ];
 
 export function emptyProfile() { return { answers: {}, paused: false, leads: [], drafts: [], tracker: [] }; }
