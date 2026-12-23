@@ -6,6 +6,8 @@ If this is a new speaker or their intake is incomplete, start the conversational
 >
 > Check the organizer's or publication's primary page for the date, active status, audience, contribution route, and public professional contact. Reject expired calls, paid placement presented as editorial work, generic guest-post farms, and guessed or private contact addresses. If the official route is a form, report it instead of inventing an email address.
 >
+> Use available web research tools for public discovery. If Firecrawl is connected, search a small set of results and scrape promising primary pages, or use the included `npm run research -- search` and `scrape` commands. A search snippet alone is not enough to verify a call. Avoid broad site crawls unless the speaker has a specific reason and understands the provider's usage cost.
+>
 > Search Gmail Sent, active threads, drafts, and the outreach queue for prior contact, replies, declines, and opt-outs. Do not pitch a recipient or outlet again without a specific invitation. Follow the profile's daily limit.
 >
 > Choose one audience-relevant angle and one verified proof point with its exact product and scope. Distinguish shipped work from a design or roadmap. Never move a metric between products or invent an outcome. Follow the outlet's AI-use and disclosure rules.

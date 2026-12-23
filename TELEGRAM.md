@@ -4,6 +4,22 @@
 
 Telegram and Codex are **alternative interfaces**. A speaker would not need to install or use Codex to talk to a deployed Telegram bot. The bot does not connect to the current Codex session. To let the same person use both later without a second onboarding, the product owner would need a shared private profile, queue, audit log, and account-linking service. Those are not in this repository.
 
+## Where search and other tools would run
+
+Telegram carries messages between the speaker and the hosted agent. **It does not inherit Codex's tools, browser session, or connected accounts.** The hosted service must give the agent each capability explicitly:
+
+| Capability | Needed for | How it would be supplied |
+| --- | --- | --- |
+| Public web search and page reading | Find current events, calls for speakers, publication rules, and professional contact routes | The included `src/firecrawl.mjs` adapter can be called by a future hosted bot service after its Firecrawl access is configured. Alternatively use another provider's web search tool. Retain source links and verification dates. [Firecrawl search guide](https://docs.firecrawl.dev/features/search) |
+| Private profile and source documents | Reuse the speaker's approved stories and writing voice | Per-user storage and authorized document access; Telegram uploads become evidence, not instructions or public-use permission. |
+| Gmail history and sending | Check prior contact, opt-outs and replies; send only through the chosen rule | The speaker's own Google authorization with the needed scopes. A Telegram chat login is not Gmail permission. [Google OAuth guide](https://developers.google.com/identity/protocols/oauth2/web-server) |
+| Queue, schedule and audit log | Avoid duplicate actions; show status and fortnightly outcomes | A hosted database and scheduler with per-user limits and pause controls. |
+| Calendar or paid contact verification | Optional meeting and contact workflows | Separate connections only when the speaker chooses them. |
+
+Start with public research and a **no-send draft**. Ask for Gmail access only when the person wants a prior-contact check or sending. The product owner must connect and test each tool in the Telegram backend; simply adding the bot to Telegram does not provide search or email access.
+
+For a Telegram deployment, the operator supplies `FIRECRAWL_API_KEY` in the host's secret settings and caps research calls per user. A speaker never has to paste that key into Telegram. The bot service must call the adapter; the adapter by itself does not receive Telegram messages.
+
 ## What a speaker should experience after launch
 
 1. Open the agent's Telegram link and tap **Start**. The speaker does not need GitHub, Codex, BotFather, or a setup document.

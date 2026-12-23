@@ -46,6 +46,17 @@ These are **illustrative mockups**, not captured product screens. The Codex exam
 | GitHub | Stores this reusable source | GitHub is source control, not the running agent |
 | Telegram | Planned conversational interface, starting with a concierge intake | Requires a separate bot service; this repository does not yet include one |
 
+## Public web research with Firecrawl
+
+The package now includes a small, reusable Firecrawl adapter in `src/firecrawl.mjs`. It can search public pages and read a known organizer page as Markdown. Codex can use an already connected Firecrawl tool or run the CLI below. A future Telegram backend can import the same adapter, but **Telegram is not wired to it yet**.
+
+```bash
+npm run research -- search "AI product management call for speakers" --limit 5
+npm run research -- scrape "https://example.org/call-for-speakers"
+```
+
+Firecrawl currently documents a limited keyless trial. For ongoing use, create a Firecrawl account and place `FIRECRAWL_API_KEY` in the **private environment of the running service**, not in GitHub or a chat. Search and page scraping can consume credits; keep results small and check [Firecrawl's current search and cost guidance](https://docs.firecrawl.dev/features/search) before a hosted schedule is enabled. Search results are leads, not verified opportunities: the agent still reads the primary page, checks the date and organizer, and checks prior outreach before drafting. The adapter does not access Gmail, send email, or start a crawl of an entire site.
+
 The research instructions are in [CODEX_AUTOMATION_PROMPT.md](CODEX_AUTOMATION_PROMPT.md). The sender is in Code.gs. The two are intentionally separate: a research task never approves its own draft. The current sender supports exact-message Sheet approval; a direct automatic sending option would require a separate, explicit implementation and authorization. A personal cloud task that sends directly is a different operating mode and must not run alongside this approval sender.
 
 ## Approval flow

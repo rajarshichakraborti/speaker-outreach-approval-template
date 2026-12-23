@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/run-local.mjs"
+    "test": "node tests/run-local.mjs && node --test tests/firecrawl.test.mjs",
+    "research": "node bin/research.mjs"
   }
 }

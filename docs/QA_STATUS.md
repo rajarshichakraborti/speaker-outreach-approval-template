@@ -6,10 +6,11 @@ Checked 2026-12-23. This is a quick release-readiness check of the public templa
 
 | Area | Result | Evidence and limit |
 | --- | --- | --- |
-| Repository tests | **Pass: 8 local self-tests** | `npm test` checks email normalization, stop-signal parsing, HTML handling, exact-copy approval invalidation, and the example-row block. It does not contact Gmail or Telegram. |
+| Repository tests | **Pass: 8 sender self-tests and 3 Firecrawl adapter tests** | `npm test` checks sender helpers and approval invalidation plus crawler request and response handling. It does not contact Gmail or Telegram. |
+| Public search adapter | **Pass: one keyless search and one page read smoke test** | On 2026-12-23, the Firecrawl adapter returned a public event page with a title, URL and Markdown. This proves the research adapter can call the provider; it does not verify an opportunity or connect a Telegram bot. |
 | Codex entry point | **Configured, not rehearsed with a new user** | Root `AGENTS.md` tells Codex to start a contextual intake when the user says “Start.” A fresh user session still needs a manual walkthrough to verify the conversation and profile creation. |
 | Google approval sender | **Code and local self-tests present; live account not tested here** | `Code.gs` has a Sheet approval flow, dry run, logs, and a trigger. Each user must install and authorize it in their own Google account and complete a no-send then one-send pilot. |
-| Telegram bot | **No executable product to test** | The repository has a concept screen and `TELEGRAM.md`, but no bot token, webhook or polling worker, hosted service, account linking, per-user store, or Telegram command handlers. The concept image is illustrative. |
+| Telegram bot | **No executable product to test** | The repository has a concept screen, a reusable Firecrawl research adapter and `TELEGRAM.md`, but no bot token, webhook or polling worker, hosted service, account linking, per-user store, or Telegram command handlers. The concept image is illustrative. |
 
 Telegram is technically feasible: Telegram supports a Start interaction, text/files/voice input, buttons, and web login. Those channel features do **not** provide the research runner, Gmail permission, stored profile, schedule, or email sender by themselves. See [Telegram Bot Features](https://core.telegram.org/bots/features) and the [Bot API](https://core.telegram.org/bots/api).
 
