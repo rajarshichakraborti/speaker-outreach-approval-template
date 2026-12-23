@@ -63,6 +63,18 @@ Copy the card for two more stories. Keep a story with uncertain status available
 - AI-use disclosure requirements:
 - Other sender automations that must be paused before this one sends:
 
+## Setup status (filled during the conversation)
+
+- Current stage: intake / no-send trial / approval queue / live sender
+- Codex workspace available:
+- Web research available:
+- Gmail connected to the intended account:
+- Google Sheet created and connected:
+- Apps Script sender installed and dry-run tested:
+- Telegram companion linked (only after a bot is actually deployed):
+- Required paid tools or usage charges reviewed with the speaker:
+- Next concrete setup step:
+
 ## Before turning on a hosted task
 
 - Confirm that Gmail and the outreach Sheet are connected to the intended account.

@@ -1,8 +1,10 @@
-# Speaker outreach agent template
+# Speaker outreach concierge template
 
-A reusable starting point for finding credible speaking and writing opportunities, drafting a specific pitch, and sending it after the account owner reviews the exact copy. The repository contains no real biography, contacts, customer data, message history, or credentials.
+A reusable starting point for an outreach concierge that learns a speaker's work, finds credible opportunities, drafts specific pitches, and sends only through the configured review path. The repository contains no real biography, contacts, customer data, message history, or credentials.
 
-**Start with [ONBOARDING.md](ONBOARDING.md).** It asks for the speaker's goals, evidence, public-use boundaries, writing examples, and send preferences before any outreach is prepared. [PROFILE_TEMPLATE.md](PROFILE_TEMPLATE.md) is the private profile to complete. [TELEGRAM.md](TELEGRAM.md) explains the optional messaging path and what is still to be built.
+**For a Codex user:** open this repository in Codex and say **“Start.”** [AGENTS.md](AGENTS.md) tells Codex to inspect available context, say what it already knows, ask only for missing information, explain required connections and possible costs, save a private profile, and prepare one no-send example. The user does not need to copy instructions or fill files. [ONBOARDING.md](ONBOARDING.md) is the agent's internal playbook. [TELEGRAM.md](TELEGRAM.md) is the planned channel experience; a Telegram bot has not been built or deployed.
+
+The rest of this README is for the person **operating or building** the agent. A future Telegram speaker should only open the bot and tap Start; the operator handles the bot and hosting setup.
 
 ## What runs where
 
@@ -12,9 +14,9 @@ A reusable starting point for finding credible speaking and writing opportunitie
 | Google Sheet | Holds proposed pitches, approval state, and the send log | The speaker's Google account |
 | Google Apps Script | Emails an exact preview, checks approval and duplicates, sends at most one approved email per day, and checks replies | Google's cloud, even when a laptop is off |
 | GitHub | Stores this reusable source | GitHub is source control, not the running agent |
-| Telegram | Potential chat interface for status and requests | Requires a separate bot adapter; this repository does not yet include one |
+| Telegram | Planned conversational interface, starting with a concierge intake | Requires a separate bot service; this repository does not yet include one |
 
-The research instructions are in [CODEX_AUTOMATION_PROMPT.md](CODEX_AUTOMATION_PROMPT.md). The sender is in Code.gs. The two are intentionally separate: a research task never approves its own draft. A personal cloud task that sends directly is a different operating mode and must not run alongside this approval sender.
+The research instructions are in [CODEX_AUTOMATION_PROMPT.md](CODEX_AUTOMATION_PROMPT.md). The sender is in Code.gs. The two are intentionally separate: a research task never approves its own draft. The current sender supports exact-message Sheet approval; a direct automatic sending option would require a separate, explicit implementation and authorization. A personal cloud task that sends directly is a different operating mode and must not run alongside this approval sender.
 
 ## Approval flow
 
@@ -26,7 +28,7 @@ Editing the recipient or message resets approval. Replying “approve” to the 
 
 ## Quick start
 
-1. Complete the private profile and evidence checklist in [ONBOARDING.md](ONBOARDING.md). Do not commit the completed profile or uploaded materials.
+1. Open the repository in Codex and say “Start.” Answer the questions Codex asks. It creates a private `PROFILE.md`; do not commit that file or uploaded materials.
 2. Create a Google Sheet in the sending account. Open Extensions → Apps Script and copy Code.gs, Tests.gs, and appsscript.json into that project. Enable manifest editing in Project Settings.
 3. Replace the sender placeholders with the speaker's public name, role, profile link, and timezone near the top of Code.gs. Run setupOutreachSheet from the bound Sheet and grant its Gmail, Sheets, and trigger permissions in the account that will send.
 4. Reload the Sheet and run Outreach Automation → Run self-tests. With DRY_RUN true, replace the example row with one real, verified opportunity and run Preview next actions and Run daily workflow now. Inspect the preview email and Outreach Log.

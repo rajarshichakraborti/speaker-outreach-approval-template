@@ -1,45 +1,35 @@
-# Telegram path
+# Telegram concierge: experience and implementation
 
-**Status: planned, not implemented.** The code in this repository sends approval previews by Gmail and accepts approval in Google Sheets. It has no Telegram bot, webhook, account linking, or Telegram approval command. Following the steps below prepares a Telegram pilot; it does not make this repository's sender respond to Telegram messages.
+**Status: designed, not deployed.** The repository currently has a Codex-led onboarding path and a Gmail/Sheet approval sender. It does not contain a working Telegram bot or account-linking service. Do not invite speakers to a bot or claim that `/start` and `/run` work until those parts exist and have been tested.
 
-## The first useful experience
+## What a speaker should experience after launch
 
-Keep the Sheet as the source of truth. A Telegram companion could let a speaker ask for today's researched opportunities, see what was sent or replied to, request a new topic, and receive the two-week review. For the first version, a Telegram message would link to the exact Sheet row for approval. The bot must not treat a casual “yes” as permission to send.
+1. Open the agent's Telegram link and tap **Start**. The speaker does not need GitHub, Codex, BotFather, or a setup document.
+2. The concierge checks the speaker's previously linked profile and authorized sources. It says what it already knows, cites the source, and asks for only one or two missing items. If this is a new person with no connected sources, it asks for a public profile or CV and the kind of invitations they want.
+3. The speaker can send a document, link, or short voice/text answer. The agent extracts a provisional story and asks the speaker to correct it and mark which claims can be used publicly. It never assumes that an uploaded file is permission to publish.
+4. The agent explains a personalized setup card: “I can prepare a no-send example now. To check prior outreach, connect Gmail. To send from your account, connect Gmail and set up the approval queue. Optional verification tools or a paid AI/hosting plan are only needed if we choose that path.” It shows the current provider's terms before any payment or account connection.
+5. It prepares one example and shows the source, angle, recipient, and exact draft. Then it asks whether the speaker wants **drafts only**, **exact-message approval before each send**, or a **separately authorized automatic sending rule**. Silence is not approval.
+6. After activation, `/today` shows today's verified work, `/queue` shows pitches awaiting review, `/report` shows the fortnightly outcomes, and `/pause` stops future activity. Every two weeks the concierge asks what the speaker worked on and recommends one improvement from actual replies and meetings.
 
-Proposed commands, **not available yet**:
+The agent should feel like a human outreach manager: brief, proactive, aware of prior context, and explicit about what it needs next. It should not send the speaker a list of files to complete.
 
-| Command | Proposed response |
-| --- | --- |
-| /start | Explains the agent and opens private account linking |
-| /today | Shows the newest verified opportunity and its source |
-| /queue | Shows pending pitches and links to their exact Sheet rows |
-| /report | Shows the latest two-week outcomes and one suggested improvement |
-| /pause | Requests a pause of future research or sending, with confirmation of the changed state |
+## What the product owner must build once
 
-Keep message previews short and avoid private customer details in Telegram notifications. A richer web or Sheet view should show the full pitch and source.
-
-## Set up a private pilot
-
-1. In Telegram, open the verified **@BotFather** account and use /newbot. Choose the bot's display name and a username ending in bot. BotFather gives you a token. Store it in the private secrets store of the service that will run the bot; **never** put it in GitHub, PROFILE.md, a screenshot, or a chat with this agent. [Telegram's BotFather guide](https://core.telegram.org/bots/features#botfather) describes this process.
-2. Build and deploy a separate bot adapter on a service with a public HTTPS endpoint. The adapter receives Telegram updates and reads only the authorized speaker's status from the outreach Sheet or application database. The Apps Script in this repository has no such endpoint.
-3. Register that endpoint with Telegram's setWebhook and use its secret-token header. Validate the header and ignore unknown update types. Telegram documents the [webhook and secret token](https://core.telegram.org/bots/api#setwebhook).
-4. Send /start to the bot from your own Telegram account. Pair that Telegram account to your outreach account through a short-lived sign-in link in a private web page. Do not trust a typed name or username as proof of account ownership.
-5. Start with **read-only** commands: /today, /queue, and /report. Test with a second, unlinked Telegram account to make sure it cannot read the first speaker's data.
-6. If you later add Telegram approval, require a one-time action tied to the exact recipient, subject, body fingerprint, and account. Show the full copy before approval and verify the Google Sheet or database records the resulting state. Keep the existing Gmail/Sheet approval flow until this has been tested end to end.
-
-For a public version used by other speakers, each person needs their **own** profile, consent, account connection, queue, send limit, and data access boundary. No user's Gmail credentials or bot token should be shared with another user. Telegram is a convenient front door; the agent's history, permissions, and audit log need to live in a separate service.
-
-Telegram bots use an HTTPS [Bot API](https://core.telegram.org/bots/api). A person normally starts the conversation with the bot; do not use this channel to message people who have not opted in. If a webhook is configured, Telegram says getUpdates polling is unavailable until the webhook is removed.
-
-### What the bot implementation needs
-
-The future adapter needs server code for the webhook, a private token store, account linking, per-user access checks, Sheet or database access, the command handlers, and tests for an unlinked user and a changed pitch. A service that can host an HTTPS endpoint is required for webhook mode; GitHub by itself stores code and runs jobs, but does not host that endpoint. The bot owner supplies the BotFather token **directly to the chosen host's secret settings** and grants their own data connection during onboarding. They do not upload the token, inbox export, or customer documents to this repository.
+1. Create the bot with Telegram's verified **@BotFather** using `/newbot`. Keep its token in a private host secret store. End users do **not** create a bot or share tokens. [Telegram's guide](https://core.telegram.org/bots/features#botfather) explains bot creation.
+2. Deploy a continuously available bot service. It needs an HTTPS webhook (or a deliberately managed polling worker), conversation state, encrypted or access-controlled per-user storage, and a private account-linking page. GitHub stores the code; it does not host this service.
+3. Connect the service to a research runner, a per-user profile store, a queue and audit log, and an email provider that each speaker explicitly authorizes. The current Apps Script sender runs as the Google account that installed it; it cannot simply serve unrelated Telegram users from one owner's Gmail account.
+4. Implement the onboarding conversation above and the `/start`, `/help`, `/today`, `/queue`, `/report`, and `/pause` commands. Link `/queue` to an exact-message approval view. If approval moves into Telegram later, bind the action to the exact recipient, subject, body, and account; test changed-copy invalidation.
+5. Register the webhook with Telegram, validate its secret token, rate-limit unknown users, and test one linked and one unlinked account. [Telegram's Bot API](https://core.telegram.org/bots/api#setwebhook) documents the webhook. Start with read-only status and draft creation; enable sending only after account linking, approval, and duplicate/opt-out checks work end to end.
+6. Publish a clear operator pricing page: which plan covers hosting, AI usage, email or verification services, quotas, and how each user pays. Do not request card details inside the bot chat. Telegram bot access itself does not grant Gmail or paid-service access.
 
 ## Release check
 
-- A new user can finish onboarding without placing private data in GitHub.
-- An unlinked Telegram user sees no outreach data.
-- The bot can show a verified source, current queue status, and actual Sent or submission receipt.
-- A draft cannot send because of a Telegram reply alone.
-- A user can pause notifications and future activity and see that state confirmed.
-- The two-week report distinguishes pitches, replies, meetings, and published work.
+- A new speaker starts in Telegram without seeing GitHub or setup files.
+- A returning speaker hears what the agent already knows and is not asked to repeat it.
+- Missing evidence and public-use permission are asked for before a claim appears in a pitch.
+- An unlinked account cannot read another person's profile or queue.
+- A draft, casual “yes,” or changed pitch cannot send an email.
+- The speaker can see actual sent/submitted/replied/booked outcomes and pause activity.
+- The agent explains required connections and optional charges before activation.
+
+Until this release check passes, recommend the **Codex “Start” path** for a real trial. That path can conduct intake and draft research now; Telegram remains the planned channel experience.
