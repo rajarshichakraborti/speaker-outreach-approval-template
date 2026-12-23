@@ -6,6 +6,7 @@
   "scripts": {
     "test": "node tests/run-local.mjs && node --test tests/firecrawl.test.mjs tests/telegram.test.mjs",
     "research": "node bin/research.mjs",
-    "telegram": "node bot/run.mjs"
+    "telegram": "node bot/run.mjs",
+    "start": "node bot/run.mjs"
   }
 }

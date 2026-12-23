@@ -16,12 +16,12 @@ Telegram is technically feasible: Telegram supports a Start interaction, text/fi
 
 ## Telegram release gates
 
-Before anyone uses Telegram for real outreach, verify these in a test deployment:
+Before inviting a pilot speaker to use the draft-only bot, test `/start`, `/find`, `/draft 1`, `/tracker`, and `/forget` from two private accounts. Check that their profiles stay separate, storage survives a restart, and no email is sent. The following additional gates apply before Telegram can send external outreach:
 
 1. `/start` creates or resumes **only that speaker's** private intake; an unlinked person cannot see another profile.
-2. A speaker can correct extracted facts and explicitly clear a claim for public use. A document upload alone grants no publication permission.
+2. A speaker can correct extracted facts and explicitly clear a claim for public use. Document uploads are not yet supported; adding them must not imply publication permission.
 3. Gmail and any other connected account use the speaker's own authorization. Linking a Telegram ID does not confer Gmail access.
-4. The bot deduplicates retried webhook updates, preserves a queue/audit log, and can pause future work.
+4. The bot deduplicates retried updates, preserves a queue/audit log, and can pause future work.
 5. An approval is bound to the exact recipient, subject, body, and account; editing any of them revokes approval. A casual “yes” cannot send.
 6. One real test pitch travels from source verification to draft, preview, deliberate approval, one send, Gmail Sent receipt, and reply/opt-out handling.
 7. Hosting, AI usage, email limits, and optional verification charges are shown before activation. No service silently buys a plan.

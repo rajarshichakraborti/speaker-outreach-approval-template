@@ -55,9 +55,10 @@ export async function respond(profile, raw, services = {}) {
     if (!lead) return { profile: p, messages: ['Search first with /find, then choose a listed number.'] };
     const page = services.read ? await services.read(lead.url) : { markdown: lead.description, url: lead.url, title: lead.title };
     const source = clean(page.markdown).slice(0, 1200);
-    const draft = p.answers.permission === 'yes' && services.compose
+    const fallback = `Possible pitch for ${lead.title || 'this outlet'}\n\nI work on ${p.answers.work}. I could share a practical session for ${p.answers.audience}.\n\nBefore sending, check the call date, audience, contact route, and whether this example can be discussed publicly.\n\nSource: ${lead.url}`;
+    const draft = (p.answers.permission === 'yes' && services.compose
       ? await services.compose({ profile: p.answers, lead, source })
-      : `Possible pitch for ${lead.title || 'this outlet'}\n\nI work on ${p.answers.work}. I could share a practical session for ${p.answers.audience}.\n\nBefore sending, check the call date, audience, contact route, and whether this example can be discussed publicly.\n\nSource: ${lead.url}`;
+      : null) || fallback;
     p.drafts.push({ url: lead.url, text: clean(draft).slice(0, 3500), createdAt: new Date().toISOString() });
     const tracked = p.tracker.find(x => x.url === lead.url);
     if (tracked && tracked.status === 'found') { tracked.status = 'drafted'; tracked.updatedAt = new Date().toISOString(); }
