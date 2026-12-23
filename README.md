@@ -6,6 +6,34 @@ A reusable starting point for an outreach concierge that learns a speaker's work
 
 The rest of this README is for the person **operating or building** the agent. A future Telegram speaker should only open the bot and tap Start; the operator handles the bot and hosting setup.
 
+## Where does a person run it?
+
+**Choose one interface. You do not need both Codex and Telegram. They are not connected today.**
+
+| Path | What the speaker does | What exists today |
+| --- | --- | --- |
+| **Codex** | Opens this repository in Codex and says “Start” | Conversational instructions for onboarding and research; a private profile can be kept in the local project |
+| **Telegram** | Eventually opens the hosted bot and taps Start | Experience design only. There is no deployed bot, shared profile service, or Telegram-to-Codex connection |
+| **GitHub** | Gets or reviews the source if using Codex | Stores files; it is not a chat interface or a running outreach agent |
+
+The current approval sender is a separate Google Apps Script in the speaker's Google account. A future Telegram service could use the **same private profile and queue** as the Codex path after account linking, so a person could switch interfaces without repeating onboarding. That shared service has not been implemented; do not imply that the two paths already sync.
+
+```mermaid
+flowchart LR
+    GH[GitHub source] --> CX[Codex chat: available]
+    CX --> PQ[Private profile and approval queue]
+    PQ --> AS[Google Apps Script: approved sending]
+    TG[Telegram chat: future] -. needs hosted bot and account linking .-> PQ
+```
+
+### Example screens
+
+These are **illustrative mockups**, not captured product screens. The Codex example shows the intended first conversation; the Telegram example shows the proposed future interface.
+
+![Illustrative Codex onboarding conversation](docs/images/codex-onboarding-example.png)
+
+![Telegram concierge concept, not yet built](docs/images/telegram-concept.png)
+
 ## What runs where
 
 | Part | Purpose | Where it runs |

@@ -2,6 +2,8 @@
 
 **Status: designed, not deployed.** The repository currently has a Codex-led onboarding path and a Gmail/Sheet approval sender. It does not contain a working Telegram bot or account-linking service. Do not invite speakers to a bot or claim that `/start` and `/run` work until those parts exist and have been tested.
 
+Telegram and Codex are **alternative interfaces**. A speaker would not need to install or use Codex to talk to a deployed Telegram bot. The bot does not connect to the current Codex session. To let the same person use both later without a second onboarding, the product owner would need a shared private profile, queue, audit log, and account-linking service. Those are not in this repository.
+
 ## What a speaker should experience after launch
 
 1. Open the agent's Telegram link and tap **Start**. The speaker does not need GitHub, Codex, BotFather, or a setup document.
