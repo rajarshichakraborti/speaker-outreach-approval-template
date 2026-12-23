@@ -6,6 +6,8 @@ A reusable starting point for an outreach concierge that learns a speaker's work
 
 The rest of this README is for the person **operating or building** the agent. A future Telegram speaker should only open the bot and tap Start; the operator handles the bot and hosting setup.
 
+For a release-readiness check and other ways to offer the agent, see [QA status and runtime options](docs/QA_STATUS.md).
+
 ## Where does a person run it?
 
 **Choose one interface. You do not need both Codex and Telegram. They are not connected today.**
